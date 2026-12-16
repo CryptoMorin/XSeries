@@ -218,6 +218,10 @@ public enum XEntityType implements XBase<XEntityType, EntityType> {
     @XInfo(since = "26.3.0") POPLAR_BOAT,
     @XInfo(since = "26.3.0") POPLAR_CHEST_BOAT,
     @XInfo(since = "26.3.0") CUSHION,
+
+    @XInfo(since = "26.4.0") ICE_BALL,
+    @XInfo(since = "26.4.0") FROSTBITE,
+
     ;
 
     public static final XRegistry<XEntityType, EntityType> REGISTRY = Data.REGISTRY;

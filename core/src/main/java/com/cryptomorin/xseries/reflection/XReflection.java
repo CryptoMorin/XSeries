@@ -134,7 +134,7 @@ import java.util.stream.Collectors;
  * @author Crypto Morin
  * @version 14.0.0
  * @see com.cryptomorin.xseries.reflection.minecraft.MinecraftConnection
- * @see com.cryptomorin.xseries.reflection.minecraft.NMSExtras
+ * @see com.cryptomorin.xseries.reflection.minecraft.capabilities.MinecraftCapabilities
  */
 public final class XReflection {
     /**
@@ -161,7 +161,7 @@ public final class XReflection {
      * The current version of XSeries. Mostly used for the {@link com.cryptomorin.xseries.profiles.builder.XSkull} API.
      */
     @ApiStatus.Internal
-    public static final String XSERIES_VERSION = "14.0.0";
+    public static final String XSERIES_VERSION = "14.1.0";
 
     /**
      * System property ({@link System#getProperty(String)}) used to disable Minecraft capabilities
@@ -291,7 +291,8 @@ public final class XReflection {
                 // Year versioning era
                 "26.1.2",
                 "26.2.0",
-                "26.3.0"
+                "26.3.0",
+                "26.4.0"
         };
         Map<Integer, Map<Integer, Integer>> patchMap = new HashMap<>();
 

@@ -29,6 +29,7 @@ public final class MinecraftBlockCapability extends MinecraftCapability {
     public final Class<?> packetPlayOutBlockChangeClass = ofMinecraft().inPackage(MinecraftPackage.NMS, "network.protocol.game")
             .map(MinecraftMapping.MOJANG, "ClientboundBlockUpdatePacket")
             .map(MinecraftMapping.SPIGOT, "PacketPlayOutBlockChange").unreflect();
+
     public final Class<?> PacketPlayOutTileEntityData = ofMinecraft().inPackage(MinecraftPackage.NMS, "network.protocol.game")
             .map(MinecraftMapping.MOJANG, "ClientboundBlockEntityDataPacket")
             .map(MinecraftMapping.SPIGOT, "PacketPlayOutTileEntityData").unreflect();
@@ -38,9 +39,11 @@ public final class MinecraftBlockCapability extends MinecraftCapability {
                 .map(MinecraftMapping.MOJANG, "BlockPos")
                 .map(MinecraftMapping.SPIGOT, "BlockPosition")
                 .unreflect();
+
         Block = ns.ofMinecraft().inPackage(MinecraftPackage.NMS, "world.level.block")
                 .named("Block")
                 .unreflect();
+
         BlockState = ns.ofMinecraft().inPackage(MinecraftPackage.NMS, "world.level.block.state")
                 .map(MinecraftMapping.MOJANG, "BlockState")
                 .map(MinecraftMapping.SPIGOT, "IBlockData")

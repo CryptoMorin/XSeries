@@ -199,7 +199,8 @@ public enum XParticle implements XBase<XParticle, Particle> {
      * SNOWBALL, SNOW_SHOVEL -> ITEM_SNOWBALL (v1.20.5)
      */
     @XMerge(version = "1.20.5", name = "SNOW_SHOVEL")
-    ITEM_SNOWBALL("SNOWBALL"),
+    @XChange(version = "26.4.0", from = "ITEM_SNOWBALL", to = "FREEZING")
+    FREEZING("ITEM_SNOWBALL", "SNOWBALL"),
 
     /**
      * @see #FOOTSTEP same fate.

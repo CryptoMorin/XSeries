@@ -41,6 +41,7 @@ import com.cryptomorin.xseries.reflection.XReflection;
 import com.cryptomorin.xseries.reflection.minecraft.capabilities.MinecraftBlockCapability;
 import com.cryptomorin.xseries.reflection.minecraft.capabilities.MinecraftCapabilities;
 import com.cryptomorin.xseries.reflection.minecraft.capabilities.MinecraftEntityCapability;
+import com.cryptomorin.xseries.reflection.minecraft.capabilities.MinecraftSignCapability;
 import com.cryptomorin.xseries.test.reflection.ReflectionTests;
 import com.cryptomorin.xseries.test.reflection.ReflectiveConstraintTests;
 import com.cryptomorin.xseries.test.reflection.asm.ASMTests;
@@ -773,7 +774,6 @@ public final class XSeriesTests {
         try {
             MinecraftCapabilities.getCapability(MinecraftBlockCapability.class);
             MinecraftCapabilities.getCapability(MinecraftEntityCapability.class);
-            MinecraftCapabilities.getCapability(MinecraftBlockCapability.class).SHORTS_OR_INFO
             // MinecraftCapabilities.getCapability(MinecraftSignCapability.class); Outdated since 26.3.0, needs updating
         } catch (Throwable nmsFailure) {
             throw new RuntimeException("Failed to load minecraft capabilities", nmsFailure);

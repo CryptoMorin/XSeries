@@ -121,6 +121,7 @@ public enum XPotion implements XBase<XPotion, PotionEffectType> {
     WITHER("DECAY"),
 
     @XInfo(since = "1.21.11") BREATH_OF_THE_NAUTILUS,
+    @XInfo(since = "26.4.0") FREEZING,
     ;
 
     /**

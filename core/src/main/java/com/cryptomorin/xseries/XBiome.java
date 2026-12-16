@@ -176,6 +176,9 @@ public final class XBiome extends XModule<XBiome, Biome> {
     @XInfo(since = "26.3.0")
     public static final XBiome DAPPLED_FOREST = std("dappled_forest");
 
+    @XInfo(since = "26.4.0")
+    public static final XBiome ICE_CAVES = std("ice_caves");
+
     private static final boolean World_getMaxHeight$SUPPORTED, World_getMinHeight$SUPPORTED;
 
     static {

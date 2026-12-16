@@ -79,6 +79,14 @@
             <artifactId>spigot</artifactId>
             <version>${spigotVersion}</version>
             <scope>provided</scope>
+
+            <!-- Minecraft has its own suffixed JNA JAR since 26.4.0 which should exist in libraries.minecraft.net, but isn't. -->
+            <exclusions>
+                <exclusion>
+                    <groupId>net.java.dev.jna</groupId>
+                    <artifactId>jna</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>net.kyori</groupId>
