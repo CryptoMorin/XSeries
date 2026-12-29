@@ -1293,6 +1293,9 @@ public class ParticleDisplay {
     public ParticleDisplay copy() {
         ParticleDisplay display = ParticleDisplay.of(particle)
                 .withDirection(direction)
+                .particleDirection(particleDirection == null ? null : particleDirection.clone())
+                .withExtra(extra)
+                .onAdvance(onAdvance)
                 .withCount(count).offset(offset.clone())
                 .forceSpawn(force)
                 .onlyVisibleTo(players)
