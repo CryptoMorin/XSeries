@@ -2909,8 +2909,8 @@ public final class XSound extends XModule<XSound, Sound> {
         public String rebuild() {
             String str = "";
             if (publicSound) str += "~";
-            if (category != Category.MASTER) str += category.name();
-            str += sound + ", " + volume + ", " + pitch;
+            if (category != Category.MASTER) str += category.name() + '@';
+            str += (sound instanceof XSound ? ((XSound) sound).name() : sound) + ", " + volume + ", " + pitch;
             if (seed != null) str += ", " + seed;
             return str;
         }
@@ -2930,6 +2930,7 @@ public final class XSound extends XModule<XSound, Sound> {
         public Record copy() {
             Record record = new Record();
             record.sound = sound;
+            record.category = category;
             record.volume = volume;
             record.pitch = pitch;
             record.publicSound = publicSound;
