@@ -261,6 +261,15 @@ public final class XSeriesTests {
             commonRegistryTest(XParticle.REGISTRY, Arrays.asList(values(Particle.class)));
 
             log("Testing ParticleDisplay...");
+            ParticleDisplay original = ParticleDisplay.of(XParticle.CLOUD)
+                    .withLocation(getRandomLocation())
+                    .particleDirection(1, 0, 0).withExtra(0.25).onAdvance(distance -> distance * 2);
+            ParticleDisplay copy = original.copy();
+            assertTrue(copy.isDirectional());
+            assertEquals(original.getExtra(), copy.getExtra());
+            copy.advanceInDirection(3);
+            assertEquals(original.getLocation().getY() + 6, copy.getLocation().getY());
+
             ParticleDisplay.of(XParticle.CLOUD)
                     .withLocation(getRandomLocation())
                     .rotate(90, 90, 90).withCount(-1).offset(5, 5, 5).withExtra(1).forceSpawn(true)
