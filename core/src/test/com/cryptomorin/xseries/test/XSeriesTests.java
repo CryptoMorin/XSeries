@@ -294,6 +294,18 @@ public final class XSeriesTests {
         assertPresent(XSound.of("BLOCK_ENCHANTMENT_TABLE_USE"));
         assertPresent(XSound.of("AMBIENCE_CAVE"));
         assertPresent(XSound.of("RECORD_11"));
+
+        XSound.Record custom = XSound.parse("~BLOCKS@custom:gate, 0.5, 1, 23");
+        assertEquals(XSound.Category.BLOCKS, custom.copy().getCategory());
+        assertEquals("~BLOCKS@custom:gate, 0.5, 1.0, 23", custom.rebuild());
+
+        XSound.Record original = XSound.parse("ENTITY_PLAYER_HURT, 0.5, 1.25, 23");
+        XSound.Record rebuilt = XSound.parse(original.rebuild());
+        assertSame(original.std(), rebuilt.std());
+        assertEquals(original.getVolume(), rebuilt.getVolume());
+        assertEquals(original.getPitch(), rebuilt.getPitch());
+        assertEquals(original.getSeed(), rebuilt.getSeed());
+
         commonRegistryTest(XSound.REGISTRY, Arrays.asList(values(Sound.class)));
     }
 
